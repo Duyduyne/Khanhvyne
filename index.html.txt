@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhamKhanhVy - AI Recruitment Platform</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        textarea::-webkit-scrollbar {
+            width: 8px;
+            background: #0f172a;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        .tab-active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .tab-inactive {
+            background-color: #1e293b;
+            color: #94a3b8;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden selection:bg-purple-500 selection:text-white" onload="initApp()">
+
+    <!-- NAVIGATION -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-5 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.location.reload()">
+                <div class="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
+                    <i data-lucide="file-text" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
+                    PhamKhanhVy
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <button onclick="scrollToSection('services')" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Tính năng</button>
+                <button onclick="switchView('app')" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold rounded-full transition-all shadow-lg shadow-purple-900/20 flex items-center gap-2">
+                    <i data-lucide="zap" class="w-4 h-4"></i> Bắt đầu ngay
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LANDING VIEW -->
+    <div id="landing-view">
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 text-purple-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                <i data-lucide="zap" class="w-3 h-3"></i> AI Power Recruitment
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                CV của bạn qua <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 animate-gradient">
+                    góc nhìn nhà tuyển dụng
+                </span>
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+                Hệ thống AI phân tích CV chuyên sâu, tìm kiếm JD phù hợp với vị trí của bạn và đưa ra lời khuyên thực tế.
+            </p>
+            <button onclick="switchView('app')" class="px-8 py-4 bg-white text-slate-900 rounded-lg font-bold hover:bg-slate-200 transition-all flex items-center justify-center gap-2 mx-auto">
+                <i data-lucide="upload" class="w-5 h-5"></i> Bắt đầu phân tích ngay
+            </button>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-20 px-6 bg-slate-900/50">
+            <div class="container mx-auto grid md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-slate-800/40 border border-slate-700/50">
+                    <div class="mb-4 p-3 bg-slate-900 rounded-xl w-fit"><i data-lucide="brain" class="text-purple-400 w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Góc nhìn Nhà tuyển dụng</h3>
+                    <p class="text-slate-400 text-sm">AI đóng vai nhà tuyển dụng khó tính nhất, soi kỹ từng lỗi trong CV.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-800/40 border border-slate-700/50">
+                    <div class="mb-4 p-3 bg-slate-900 rounded-xl w-fit"><i data-lucide="search" class="text-blue-400 w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Tìm kiếm JD Thông minh</h3>
+                    <p class="text-slate-400 text-sm">Chỉ cần nhập vị trí và địa điểm, hệ thống sẽ tìm kiếm JD chuẩn nhất.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-800/40 border border-slate-700/50">
+                    <div class="mb-4 p-3 bg-slate-900 rounded-xl w-fit"><i data-lucide="message-square" class="text-green-400 w-8 h-8"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Luyện phỏng vấn AI</h3>
+                    <p class="text-slate-400 text-sm">Tạo ra bộ câu hỏi phỏng vấn sát thực tế và gợi ý trả lời.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- APP VIEW -->
+    <div id="app-view" class="hidden pt-32 pb-20 px-6 container mx-auto min-h-screen flex flex-col items-center">
+        
+        <!-- API KEY HEADER -->
+        <div class="w-full max-w-6xl flex justify-end items-center mb-4 animate-fade-in-up">
+            <div class="text-xs text-green-500 flex items-center gap-2 bg-green-900/20 px-3 py-1 rounded-full border border-green-900">
+                <i data-lucide="wifi" class="w-3 h-3"></i> Hệ thống đã sẵn sàng
+            </div>
+        </div>
+
+        <!-- INPUT CV & JD -->
+        <div id="step-input" class="w-full max-w-6xl animate-fade-in-up">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- CV Input -->
+                <div class="flex-1 lg:w-1/2">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center gap-2">
+                        <i data-lucide="user" class="w-4 h-4"></i> CV Của Bạn
+                    </label>
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-1 h-[500px] flex flex-col">
+                         <textarea id="input-cv" class="w-full flex-grow p-4 bg-transparent outline-none resize-none text-sm text-slate-300" placeholder="Copy và dán nội dung CV vào đây..."></textarea>
+                         <div class="p-3 border-t border-slate-800 bg-slate-850 rounded-b-lg flex items-center gap-3">
+                            <span class="text-xs text-slate-400 font-medium whitespace-nowrap">Hoặc tải ảnh CV:</span>
+                            <input type="file" id="input-cv-file" accept="image/*" class="text-sm text-slate-300 w-full"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JD Input -->
+                <div class="flex-1 lg:w-1/2 flex flex-col">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2 flex items-center gap-2">
+                        <i data-lucide="target" class="w-4 h-4"></i> Mô Tả Công Việc (JD)
+                    </label>
+                    
+                    <div class="flex gap-1 mb-2">
+                        <button onclick="switchJdTab('manual')" id="tab-manual" class="flex-1 py-2 text-sm font-medium rounded-t-lg transition-colors tab-active flex items-center justify-center gap-2">
+                            <i data-lucide="edit-3" class="w-3 h-3"></i> Nhập Thủ Công
+                        </button>
+                        <button onclick="switchJdTab('search')" id="tab-search" class="flex-1 py-2 text-sm font-medium rounded-t-lg transition-colors tab-inactive flex items-center justify-center gap-2">
+                            <i data-lucide="search" class="w-3 h-3"></i> Tìm JD Tự Động
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-b-xl rounded-tr-xl flex-grow h-[460px] relative overflow-hidden">
+                        <!-- Manual View -->
+                        <div id="view-jd-manual" class="absolute inset-0 flex flex-col">
+                             <textarea id="input-jd" class="w-full flex-grow p-4 bg-transparent outline-none resize-none text-sm text-slate-300" placeholder="Copy và dán nội dung JD vào đây..."></textarea>
+                             <div class="p-3 border-t border-slate-800 bg-slate-850 flex items-center gap-3">
+                                <span class="text-xs text-slate-400 font-medium whitespace-nowrap">Tải ảnh JD:</span>
+                                <input type="file" id="input-jd-file" accept="image/*" class="text-sm text-slate-300 w-full"/>
+                            </div>
+                        </div>
+                        <!-- Search View -->
+                        <div id="view-jd-search" class="absolute inset-0 flex flex-col p-6 hidden bg-slate-900">
+                            <div class="text-center mb-6">
+                                <h3 class="text-lg font-bold text-white">Tìm JD phù hợp</h3>
+                                <p class="text-xs text-slate-400">Nhập vị trí và địa điểm, AI sẽ tìm JD chuẩn cho bạn.</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Vị trí (Job Title)</label>
+                                    <input type="text" id="search-role" placeholder="VD: Marketing Intern..." class="w-full p-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:border-blue-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-400 mb-1">Địa điểm / Công ty</label>
+                                    <input type="text" id="search-location" placeholder="VD: Hồ Chí Minh..." class="w-full p-3 bg-slate-950 border border-slate-700 rounded-lg text-sm text-white focus:border-blue-500 outline-none">
+                                </div>
+                                <button onclick="handleSearchJD()" id="btn-search-jd" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="search" class="w-4 h-4"></i> Tìm & Tạo JD
+                                </button>
+                                <p id="search-status" class="text-xs text-center text-slate-500 min-h-[20px]"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="analysis-error" class="mt-6 p-4 bg-red-900/20 border border-red-500/50 rounded-lg text-red-300 hidden text-sm">
+                <div class="flex items-center gap-2 font-bold mb-1"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Đã xảy ra lỗi:</div>
+                <span id="error-text"></span>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="handleAnalyze()" class="px-12 py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full font-bold text-lg hover:shadow-lg hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-3 mx-auto hover:scale-105 transform duration-200">
+                    <i data-lucide="zap" class="w-6 h-6"></i> BẮT ĐẦU PHÂN TÍCH
+                </button>
+                <p class="mt-4 text-xs text-slate-500">Hệ thống sẽ đọc cả văn bản và hình ảnh để đưa ra đánh giá chính xác nhất.</p>
+            </div>
+        </div>
+
+        <!-- LOADING -->
+        <div id="step-loading" class="hidden text-center animate-fade-in-up mt-20">
+            <i data-lucide="loader-2" class="w-16 h-16 text-purple-500 animate-spin mx-auto mb-6"></i>
+            <h3 class="text-2xl font-bold">AI đang phân tích...</h3>
+            <p class="text-slate-400 mt-2 text-lg">Đang đọc hiểu hồ sơ và so sánh với yêu cầu công việc. <br>(Quá trình này có thể mất 15-30 giây)</p>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="step-result" class="hidden w-full max-w-6xl animate-fade-in-up pb-20">
+            <button onclick="resetApp()" class="mb-6 text-slate-400 hover:text-white flex items-center gap-2 text-sm">
+                <i data-lucide="arrow-right" class="w-4 h-4 rotate-180"></i> Phân tích lại
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Score -->
+                <div class="col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-yellow-500 to-green-500"></div>
+                    <h3 class="text-slate-400 font-medium mb-4">Mức độ phù hợp</h3>
+                    <div class="relative w-40 h-40 mx-auto flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-slate-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                            <path id="score-circle" class="text-purple-500 transition-all duration-1000" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3" />
+                        </svg>
+                        <div class="absolute text-3xl font-bold"><span id="result-match">0</span>%</div>
+                    </div>
+                    <div class="mt-4 text-4xl font-bold text-white"><span id="result-score">0</span><span class="text-lg text-slate-500">/10</span></div>
+                </div>
+
+                <!-- Summary -->
+                <div class="col-span-1 lg:col-span-2 space-y-6">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-3 flex items-center gap-2 text-purple-400"><i data-lucide="message-square" class="w-5 h-5"></i> Nhận xét tổng quan</h3>
+                        <p id="result-summary" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-900/20 to-purple-900/20 border border-blue-500/30 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-3 flex items-center gap-2 text-blue-400"><i data-lucide="brain" class="w-5 h-5"></i> Lời khuyên cải thiện</h3>
+                        <p id="result-advice" class="text-slate-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Pros/Cons -->
+                <div class="col-span-1 lg:col-span-2 grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900/50 border border-green-500/30 rounded-2xl p-6">
+                        <h4 class="font-bold text-green-400 mb-4 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4"></i> Điểm mạnh</h4>
+                        <ul id="result-pros" class="space-y-2"></ul>
+                    </div>
+                    <div class="bg-slate-900/50 border border-red-500/30 rounded-2xl p-6">
+                        <h4 class="font-bold text-red-400 mb-4 flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4"></i> Điểm cần khắc phục</h4>
+                        <ul id="result-cons" class="space-y-2"></ul>
+                    </div>
+                </div>
+
+                <!-- Keywords & Interview -->
+                <div class="col-span-1 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h4 class="font-bold text-white mb-4 flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i> Từ khóa (ATS)</h4>
+                    <div class="mb-4">
+                        <p class="text-xs text-slate-500 mb-2 uppercase">Đã có</p>
+                        <div id="result-keywords-found" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 mb-2 uppercase">Còn thiếu</p>
+                        <div id="result-keywords-missing" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 lg:col-span-3 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-6 flex items-center gap-2 text-white"><i data-lucide="user" class="text-purple-500 w-6 h-6"></i> Giả lập phỏng vấn</h3>
+                    <div id="result-interview" class="grid md:grid-cols-2 gap-6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        lucide.createIcons();
+
+        // -------------------------------------------------------------
+        // CẤU HÌNH API KEY (Tự động đăng nhập với key này)
+        // -------------------------------------------------------------
+        const ADMIN_API_KEY = 'AIzaSyBen6SCIB3aHNRARXENey9wY4WX89FfADA'; 
+        // -------------------------------------------------------------
+
+        // SỬ DỤNG MODEL CHUẨN ĐỂ TRÁNH LỖI NOT FOUND
+        // Các model hoạt động tốt: gemini-1.5-flash, gemini-pro
+        const MODEL_NAME = 'gemini-1.5-flash';
+
+        let apiKey = ADMIN_API_KEY; 
+
+        function initApp() {
+            console.log("App initialized with key.");
+        }
+        
+        function switchView(viewName) {
+            const landingView = document.getElementById('landing-view');
+            const appView = document.getElementById('app-view');
+            if (viewName === 'app') {
+                landingView.classList.add('hidden');
+                appView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                document.getElementById('step-input').classList.remove('hidden');
+            } else {
+                appView.classList.add('hidden');
+                landingView.classList.remove('hidden');
+            }
+        }
+
+        // --- JD TABS ---
+        function switchJdTab(tab) {
+            const viewManual = document.getElementById('view-jd-manual');
+            const viewSearch = document.getElementById('view-jd-search');
+            const btnManual = document.getElementById('tab-manual');
+            const btnSearch = document.getElementById('tab-search');
+
+            if (tab === 'manual') {
+                viewManual.classList.remove('hidden');
+                viewSearch.classList.add('hidden');
+                btnManual.classList.add('tab-active');
+                btnManual.classList.remove('tab-inactive');
+                btnSearch.classList.add('tab-inactive');
+                btnSearch.classList.remove('tab-active');
+            } else {
+                viewManual.classList.add('hidden');
+                viewSearch.classList.remove('hidden');
+                btnSearch.classList.add('tab-active');
+                btnSearch.classList.remove('tab-inactive');
+                btnManual.classList.add('tab-inactive');
+                btnManual.classList.remove('tab-active');
+            }
+        }
+
+        function scrollToSection(id) {
+            switchView('landing');
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // --- ERROR HELPER ---
+        function showError(msg) {
+            const errBox = document.getElementById('analysis-error');
+            document.getElementById('error-text').innerText = msg;
+            errBox.classList.remove('hidden');
+            document.getElementById('step-loading').classList.add('hidden');
+            document.getElementById('step-input').classList.remove('hidden');
+        }
+
+        // --- JSON CLEANER ---
+        function cleanJSON(text) {
+            const firstBrace = text.indexOf('{');
+            const lastBrace = text.lastIndexOf('}');
+            if (firstBrace !== -1 && lastBrace !== -1) {
+                return text.substring(firstBrace, lastBrace + 1);
+            }
+            return text;
+        }
+
+        // --- IMAGE HELPER ---
+        function fileToGenerativePart(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const base64Data = reader.result.split(',')[1];
+                    resolve({
+                        inlineData: {
+                            data: base64Data,
+                            mimeType: file.type
+                        }
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // --- SEARCH JD LOGIC ---
+        async function handleSearchJD() {
+            const role = document.getElementById('search-role').value;
+            const location = document.getElementById('search-location').value;
+            const status = document.getElementById('search-status');
+            const btn = document.getElementById('btn-search-jd');
+
+            if(!role || !location) {
+                status.innerText = "Vui lòng nhập đầy đủ thông tin.";
+                status.className = 'text-xs text-red-500';
+                return;
+            }
+
+            status.innerText = "Đang tìm kiếm và soạn thảo JD...";
+            status.className = 'text-xs text-blue-400';
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            try {
+                const prompt = Bạn là chuyên gia tuyển dụng. Viết JD tiếng Việt chi tiết cho vị trí: ${role} tại ${location}. Chỉ trả về nội dung JD.;
+                
+                const response = await fetch(https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error?.message || "Lỗi API");
+                }
+                const data = await response.json();
+                document.getElementById('input-jd').value = data.candidates[0].content.parts[0].text;
+                switchJdTab('manual');
+                status.innerText = "";
+            } catch (err) {
+                status.innerText = "Lỗi: " + err.message;
+                status.className = 'text-xs text-red-500';
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+
+        // --- ANALYZE LOGIC ---
+        async function handleAnalyze() {
+            const cvText = document.getElementById('input-cv').value.trim();
+            const jdText = document.getElementById('input-jd').value.trim();
+            const cvFile = document.getElementById('input-cv-file').files[0];
+            const jdFile = document.getElementById('input-jd-file').files[0];
+
+            document.getElementById('analysis-error').classList.add('hidden');
+
+            if ((!cvText && !cvFile) || (!jdText && !jdFile)) {
+                showError('Vui lòng nhập đủ nội dung CV và JD (Text hoặc Ảnh).');
+                return;
+            }
+
+            document.getElementById('step-input').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+
+            try {
+                const contentParts = [];
+                contentParts.push({ text: `
+                    Bạn là AI tuyển dụng. Hãy phân tích CV và JD dưới đây.
+                    YÊU CẦU: Trả về kết quả là một chuỗi JSON hợp lệ (không markdown, không lời dẫn).
+                    JSON: { "score": number, "match_percentage": number, "summary": string, "pros": string[], "cons": string[], "keywords_found": string[], "keywords_missing": string[], "advice": string, "interview_questions": [{"question": string, "hint": string}] }
+                `});
+
+                if (cvText) contentParts.push({ text: "CV Text: " + cvText });
+                if (cvFile) { contentParts.push({ text: "CV Image:" }); contentParts.push(await fileToGenerativePart(cvFile)); }
+                if (jdText) contentParts.push({ text: "JD Text: " + jdText });
+                if (jdFile) { contentParts.push({ text: "JD Image:" }); contentParts.push(await fileToGenerativePart(jdFile)); }
+
+                const response = await fetch(https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: contentParts }] })
+                });
+
+                if (!response.ok) {
+                    const errDetail = await response.json();
+                    throw new Error(errDetail.error?.message || "Lỗi API Google");
+                }
+
+                const data = await response.json();
+                let textResponse = data.candidates[0].content.parts[0].text;
+                textResponse = cleanJSON(textResponse);
+                
+                const result = JSON.parse(textResponse);
+                displayResult(result);
+            } catch (err) {
+                console.error(err);
+                showError("Lỗi phân tích: " + err.message);
+            }
+        }
+
+        function displayResult(result) {
+            document.getElementById('step-loading').classList.add('hidden');
+            document.getElementById('step-result').classList.remove('hidden');
+
+            document.getElementById('result-match').innerText = result.match_percentage || 0;
+            document.getElementById('result-score').innerText = result.score || 0;
+            document.getElementById('result-summary').innerText = result.summary || "Chưa có dữ liệu";
+            document.getElementById('result-advice').innerText = result.advice || "Chưa có lời khuyên";
+
+            setTimeout(() => {
+                document.getElementById('score-circle').setAttribute('stroke-dasharray', ${result.match_percentage || 0}, 100);
+            }, 100);
+
+            const prosList = document.getElementById('result-pros');
+            prosList.innerHTML = (result.pros || []).map(item => <li class="flex gap-2 text-slate-300 text-sm"><span class="text-green-500">•</span> ${item}</li>).join('');
+
+            const consList = document.getElementById('result-cons');
+            consList.innerHTML = (result.cons || []).map(item => <li class="flex gap-2 text-slate-300 text-sm"><span class="text-red-500">•</span> ${item}</li>).join('');
+
+            const foundList = document.getElementById('result-keywords-found');
+            foundList.innerHTML = (result.keywords_found || []).map(k => <span class="px-2 py-1 bg-green-900/30 text-green-400 border border-green-800 text-xs rounded">${k}</span>).join('');
+
+            const missingList = document.getElementById('result-keywords-missing');
+            missingList.innerHTML = (result.keywords_missing || []).map(k => <span class="px-2 py-1 bg-red-900/30 text-red-400 border border-red-800 text-xs rounded">${k}</span>).join('');
+
+            const interviewDiv = document.getElementById('result-interview');
+            interviewDiv.innerHTML = (result.interview_questions || []).map(q => `
+                <div class="p-4 bg-slate-950 rounded-xl border border-slate-800">
+                    <p class="font-semibold text-purple-300 mb-3">Hỏi: ${q.question}</p>
+                    <div class="bg-slate-900 p-3 rounded text-sm text-slate-400 border-l-2 border-slate-600">
+                        <span class="font-bold text-slate-300">Gợi ý trả lời:</span> ${q.hint}
+                    </div>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetApp() {
+            document.getElementById('step-result').classList.add('hidden');
+            document.getElementById('step-input').classList.remove('hidden');
+            document.getElementById('score-circle').setAttribute('stroke-dasharray', 0, 100);
+        }
+    </script>
+</body>
+</html>
